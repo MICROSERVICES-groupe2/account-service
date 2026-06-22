@@ -50,8 +50,8 @@ management:
 
 logging:
   level:
-    root: INFO
+    root: DEBUG
     com.bankplatform.accounts: DEBUG
-    org.springframework.web.reactive.function.client.WebClient: DEBUG
-  pattern:
-    console: '{"timestamp":"%d{yyyy-MM-dd HH:mm:ss.SSS}","level":"%p","thread":"%t","logger":"%c","message":"%m","trace_id":"%X{traceId:-}"}%n'
+    org.springframework.web: DEBUG
+    org.hibernate: DEBUG
+    org.springframework.security: DEBUG

@@ -39,6 +39,20 @@ public class AccountController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping
+    public ResponseEntity<List<AccountResponse>> getAllAccountsRoot() {
+        log.info("Requête GET /api/accounts reçue");
+        List<AccountResponse> response = accountService.getAllAccounts();
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<List<AccountResponse>> getAllAccounts() {
+        log.info("Requête GET /api/accounts/all reçue");
+        List<AccountResponse> response = accountService.getAllAccounts();
+        return ResponseEntity.ok(response);
+    }
+
     @GetMapping("/client/{clientId}")
     public ResponseEntity<List<AccountResponse>> getAccountsByClientId(@PathVariable UUID clientId) {
         log.info("Requête GET /api/accounts/client/{} reçue", clientId);
@@ -46,10 +60,24 @@ public class AccountController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/count")
+    public ResponseEntity<Long> countActiveAccountsByClientId(@RequestParam UUID clientId) {
+        log.info("Requête GET /api/accounts/count?clientId={} reçue", clientId);
+        long count = accountService.countActiveAccountsByClientId(clientId);
+        return ResponseEntity.ok(count);
+    }
+
     @PutMapping("/{id}/suspend")
     public ResponseEntity<AccountResponse> suspendAccount(@PathVariable UUID id) {
         log.info("Requête PUT /api/accounts/{}/suspend reçue", id);
         AccountResponse response = accountService.suspendAccount(id);
+        return ResponseEntity.ok(response);
+    }
+
+    @PutMapping("/{id}/activate")
+    public ResponseEntity<AccountResponse> activateAccount(@PathVariable UUID id) {
+        log.info("Requête PUT /api/accounts/{}/activate reçue", id);
+        AccountResponse response = accountService.activateAccount(id);
         return ResponseEntity.ok(response);
     }
 

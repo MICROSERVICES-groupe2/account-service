@@ -35,7 +35,7 @@ public class ClientServiceClient {
         log.info("Vérification de l'existence du client {} via client-service", clientId);
         try {
             webClient.get()
-                    .uri(clientServiceUrl + "/api/clients/" + clientId)
+                    .uri(clientServiceUrl + "/api/v1/clients/" + clientId)
                     .retrieve()
                     .toBodilessEntity()
                     .block(Duration.ofSeconds(timeoutSeconds));
