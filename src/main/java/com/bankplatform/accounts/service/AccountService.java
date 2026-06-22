@@ -78,6 +78,18 @@ public class AccountService {
                 .collect(Collectors.toList());
     }
 
+    @Transactional(readOnly = true)
+    public List<AccountResponse> getAllAccounts() {
+        return accountRepository.findAll().stream()
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
+    public long countActiveAccountsByClientId(UUID clientId) {
+        return accountRepository.countByClientIdAndStatut(clientId, AccountStatus.ACTIVE);
+    }
+
     @Transactional
     public AccountResponse suspendAccount(UUID id) {
         log.info("Suspension du compte {}", id);
@@ -89,6 +101,20 @@ public class AccountService {
         }
 
         account.setStatut(AccountStatus.SUSPENDED);
+        return mapToResponse(accountRepository.save(account));
+    }
+
+    @Transactional
+    public AccountResponse activateAccount(UUID id) {
+        log.info("Activation du compte {}", id);
+        Account account = accountRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Compte introuvable pour l'ID : " + id));
+
+        if (account.getStatut() == AccountStatus.CLOSED) {
+            throw new BusinessException("Impossible d'activer un compte clôturé");
+        }
+
+        account.setStatut(AccountStatus.ACTIVE);
         return mapToResponse(accountRepository.save(account));
     }
 
